@@ -1,0 +1,17 @@
+[project]
+name = "learning-fastapi"
+version = "0.1.0"
+description = "My FastAPI learning journey: Pydantic, PostgreSQL, SQLAlchemy, Docker, and Render deployment"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic[email]",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "python-dotenv",
+]
+
+[tool.uv]
+package = false
