@@ -13,8 +13,8 @@ This repository documents my daily journey learning backend development with **F
 
 | Status | Folder | Video Timestamps | Topics Covered |
 | :---: | :--- | :--- | :--- |
-| ⬜ | [01_FastAPI_Basics](./01_FastAPI_Basics) | `00:00:00 – 01:19:20` | Client-server API basics, venv, Uvicorn, Swagger UI (`/docs`), HTTP methods & status codes, JSON helper, Path params & `HTTPException` |
-| ⬜ | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:29:30` | Query parameters, filtering, dynamic sorting (`sort_by` / `order`), pagination (`offset` / `limit`) |
+| ✅ | [01_FastAPI_Basics](./01_FastAPI_Basics) | `00:00:00 – 01:19:20` | Client-server API basics, venv, Uvicorn, Swagger UI (`/docs`), HTTP methods & status codes, JSON helper, Path params & `HTTPException` |
+| 🔄 | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:29:30` | Query parameters, filtering, dynamic sorting (`sort_by` / `order`), pagination (`offset` / `limit`) |
 | ⬜ | [03_Pydantic_Validation](./03_Pydantic_Validation) | `02:29:30 – 03:44:15` | `BaseModel`, type hints, `Field` constraints, `EmailStr`, `@field_validator`, `@computed_field`, `.model_dump()` |
 | ⬜ | [04_CRUD_and_Frontend](./04_CRUD_and_Frontend) | `03:44:15 – 05:12:30` | `POST`, `PUT` (partial updates), `DELETE`, CORS (`CORSMiddleware`), testing with Streamlit & HTML/CSS/JS UI |
 | ⬜ | [05_PostgreSQL_and_SQLAlchemy](./05_PostgreSQL_and_SQLAlchemy) | `05:12:30 – 06:27:15` | PostgreSQL + SQLAlchemy 2.0, `DATABASE_URL` & `.env`, Engine, `DeclarativeBase` models, `get_db` DI, Pydantic I/O schemas |
@@ -37,10 +37,11 @@ cd Learning-FastAPI
 uv sync
 ```
 
-Run any FastAPI app inside a module folder with `uv run`:
+Run any FastAPI app from inside its module folder with `uv run`:
 
 ```bash
-uv run uvicorn main:app --reload --app-dir 01_FastAPI_Basics
+cd 01_FastAPI_Basics
+uv run uvicorn main:app --reload
 ```
 
 Then open interactive Swagger UI at `http://127.0.0.1:8000/docs`.
