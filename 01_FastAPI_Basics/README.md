@@ -72,18 +72,13 @@ def home():
 - Before connecting a database, mock records live in `students.json` and are loaded via a small helper function so endpoints stay clean:
   ```python
   import json
-  from pathlib import Path as FilePath
-
-  DATA_FILE = FilePath(__file__).parent / "students.json"
 
 
   def load_data():
-      with open(DATA_FILE, "r", encoding="utf-8") as f:
+      with open("students.json", "r") as f:
           return json.load(f)
   ```
-- **Gotchas:**
-  - Building the path with `FilePath(__file__).parent` prevents `FileNotFoundError` when launching Uvicorn from the repo root with `--app-dir`.
-  - Alias `pathlib.Path` (e.g., `FilePath`) if you also import `Path` from `fastapi` in the same file so the names don't collide.
+- **Gotcha:** Using a relative path like `"students.json"` expects you to run Uvicorn from inside the `01_FastAPI_Basics/` directory (otherwise Python will raise `FileNotFoundError`).
 
 ### 7. HTTP Status Codes
 - **`2xx` Success:** `200 OK`, `201 Created`, `204 No Content`
@@ -96,16 +91,12 @@ def home():
 - Use **`Path()`** to document parameters in Swagger UI (`title`, `description`, `examples`) and enforce validation rules (`ge`, `gt`, `le`, `lt`, `min_length`, `max_length`, `pattern`).
 - Use **`HTTPException`** to return meaningful HTTP error responses when a resource is missing or invalid:
   ```python
-  from typing import Annotated
   from fastapi import HTTPException, Path
 
 
   @app.get("/students/{student_id}")
   def get_student(
-      student_id: Annotated[
-          int,
-          Path(description="Unique ID of the student", ge=1, examples=[1]),
-      ],
+      student_id: int = Path(..., description="Unique ID of the student", ge=1, examples=[1]),
   ):
       data = load_data()
       if str(student_id) not in data:
