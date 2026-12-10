@@ -7,8 +7,8 @@ Tracking daily progress through the **FastAPI Full Course** (8h 38m).
 | Day | Date | Module | Timestamps Covered | Status | Notes |
 | :---: | :---: | :--- | :--- | :---: | :--- |
 | Day 0 | 2026-12-08 | Repo & Environment Setup | — | ✅ | Created repo structure, roadmap, and Python 3.12 `uv` config |
-| Day 1 | — | [01_FastAPI_Basics](./01_FastAPI_Basics) | `00:00:00 – 01:19:20` | ⬜ | — |
-| Day 2 | — | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:29:30` | ⬜ | — |
+| Day 1 | 2026-12-09 | [01_FastAPI_Basics](./01_FastAPI_Basics) | `00:00:00 – 01:19:20` | ✅ | API basics, Uvicorn, Swagger UI, HTTP methods & status codes, JSON helper, `Path()` & `HTTPException` |
+| Day 2 | 2026-12-10 | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:06:40` | 🔄 | Query parameters, `Query()`, filtering, and sorting (Pagination remaining) |
 | Day 3 | — | [03_Pydantic_Validation](./03_Pydantic_Validation) | `02:29:30 – 03:44:15` | ⬜ | — |
 | Day 4 | — | [04_CRUD_and_Frontend](./04_CRUD_and_Frontend) | `03:44:15 – 05:12:30` | ⬜ | — |
 | Day 5 | — | [05_PostgreSQL_and_SQLAlchemy](./05_PostgreSQL_and_SQLAlchemy) | `05:12:30 – 06:27:15` | ⬜ | — |
@@ -47,3 +47,34 @@ Copy this block each day under **Entries** below:
   - Set up `Learning-FastAPI` with Python 3.12 pinned via `.python-version` and `uv` dependencies (`fastapi`, `uvicorn`, `pydantic[email]`, `sqlalchemy`, `psycopg[binary]`, `python-dotenv`).
 - **Next up:**
   - Clone the repo locally, run `uv sync`, and start **Day 1 (`01_FastAPI_Basics`)**.
+
+### Day 1 — 2026-12-09 — FastAPI Basics, HTTP & Path Parameters
+- **Timestamps watched:** `00:00:00 – 01:19:20`
+- **Folder:** `01_FastAPI_Basics/`
+- **What I learned:**
+  - Client-server API basics and how FastAPI uses Starlette, Pydantic, and Python type hints.
+  - Running a local ASGI server with Uvicorn (`--reload`) and exploring interactive docs at `/docs` (Swagger UI) and `/redoc`.
+  - HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) and status code categories (`2xx`, `3xx`, `4xx` including `422`, `5xx`).
+  - Loading mock student data from `students.json` via a reusable `load_data()` helper.
+  - Dynamic path parameters, raising `HTTPException` (`404`), and adding metadata/constraints with `Path()`.
+- **Gotchas / Key takeaways:**
+  - Always `raise` `HTTPException` rather than returning it.
+  - Define static routes (e.g., `/students/summary`) before dynamic routes (`/students/{student_id}`).
+  - Run Uvicorn from inside `01_FastAPI_Basics/` when loading `"students.json"` via a relative path.
+- **Next up:**
+  - Start **Day 2 (`02_Query_Parameters`)** — query parameters, filtering, sorting, and pagination.
+
+### Day 2 — 2026-12-10 — Query Parameters: Filtering & Sorting (In Progress)
+- **Timestamps watched:** `01:19:20 – 02:06:40`
+- **Folder:** `02_Query_Parameters/`
+- **What I learned:**
+  - Path parameters (identify a specific resource) vs. query parameters (filter, sort, or narrow a collection).
+  - Optional vs. required query params, automatic `bool` parsing, and `Query()` defaults, metadata, and validation bounds.
+  - Filtering student records sequentially with multiple optional query params and case-insensitive matching.
+  - Dynamic sorting via `sort_by` and `order` (`asc`/`desc`), validating allowed values with an allowlist and `HTTPException(status_code=400)`.
+- **Gotchas / Key takeaways:**
+  - Check `if min_marks is not None:` instead of `if min_marks:` so `0` isn't skipped as falsy.
+  - Return `[]` with `200 OK` when no records match a filter (not `404`).
+  - Always validate `sort_by` before indexing `s[sort_by]` to prevent `KeyError` (`500`).
+- **Next up:**
+  - Complete **Pagination (`02:06:40 – 02:29:30`)** (`offset`, `limit`, and calculation) and finish Module 2 notes.
