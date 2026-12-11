@@ -8,8 +8,8 @@ Tracking daily progress through the **FastAPI Full Course** (8h 38m).
 | :---: | :---: | :--- | :--- | :---: | :--- |
 | Day 0 | 2026-12-08 | Repo & Environment Setup | — | ✅ | Created repo structure, roadmap, and Python 3.12 `uv` config |
 | Day 1 | 2026-12-09 | [01_FastAPI_Basics](./01_FastAPI_Basics) | `00:00:00 – 01:19:20` | ✅ | API basics, Uvicorn, Swagger UI, HTTP methods & status codes, JSON helper, `Path()` & `HTTPException` |
-| Day 2 | 2026-12-10 | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:06:40` | 🔄 | Query parameters, `Query()`, filtering, and sorting (Pagination remaining) |
-| Day 3 | — | [03_Pydantic_Validation](./03_Pydantic_Validation) | `02:29:30 – 03:44:15` | ⬜ | — |
+| Day 2 | 2026-12-10 | [02_Query_Parameters](./02_Query_Parameters) | `01:19:20 – 02:29:30` | ✅ | Query parameters, `Query()`, filtering, sorting, and page-based pagination |
+| Day 3 | 2026-12-11 | [03_Pydantic_Validation](./03_Pydantic_Validation) | `02:29:30 – 03:44:15` | ✅ | Pydantic v2 `BaseModel`, `Field()`, `EmailStr`, `@field_validator`, `@computed_field`, `.model_dump()` |
 | Day 4 | — | [04_CRUD_and_Frontend](./04_CRUD_and_Frontend) | `03:44:15 – 05:12:30` | ⬜ | — |
 | Day 5 | — | [05_PostgreSQL_and_SQLAlchemy](./05_PostgreSQL_and_SQLAlchemy) | `05:12:30 – 06:27:15` | ⬜ | — |
 | Day 6 | — | [06_Database_CRUD_API](./06_Database_CRUD_API) | `06:27:15 – 07:44:10` | ⬜ | — |
@@ -78,3 +78,19 @@ Copy this block each day under **Entries** below:
   - Always validate `sort_by` before indexing `s[sort_by]` to prevent `KeyError` (`500`).
 - **Next up:**
   - Complete **Pagination (`02:06:40 – 02:29:30`)** (`offset`, `limit`, and calculation) and finish Module 2 notes.
+
+### Day 3 — 2026-12-11 — Page-Based Pagination & Pydantic v2 Validation
+- **Timestamps watched:** `02:06:40 – 03:44:15`
+- **Folder:** `02_Query_Parameters/` (completed) & `03_Pydantic_Validation/`
+- **What I learned:**
+  - Finished Module 2 with page-based pagination (`page` & `limit`), computing `offset = (page - 1) * limit`, slicing `students[offset : offset + limit]`, and returning `total_pages = math.ceil(total / limit)`.
+  - Why Python type hints aren't enforced at runtime and how Pydantic v2 validates/coerces data (turning failures into `422 Unprocessable Entity` in FastAPI).
+  - Creating `BaseModel` schemas with required vs. optional fields, `Field()` constraints (`gt`, `ge`, `lt`, `le`, `min_length`, `max_length`, `pattern`), and email validation via `EmailStr` (`pydantic[email]`).
+  - Adding custom validation/normalization with `@field_validator` (`mode="after"` / `mode="before"`) and deriving read-only fields like `grade` via `@computed_field` + `@property`.
+  - Serializing models with `.model_dump()` and `.model_dump_json()` using `include`, `exclude`, `exclude_unset`, and `exclude_none`.
+- **Gotchas / Key takeaways:**
+  - Enforce `ge=1` on `page` (preventing negative offsets) and `ge=1, le=100` on `limit`; always run **Filter → Sort → Paginate** and compute totals before slicing.
+  - Always place `@computed_field` above `@property`, return the value from `@field_validator`, and raise `ValueError` on validation failure.
+  - `EmailStr` requires `email-validator` (`pydantic[email]`), and Pydantic v2 replaces `.dict()`/`.json()` with `.model_dump()`/`.model_dump_json()`.
+- **Next up:**
+  - Start **Day 4 (`04_CRUD_and_Frontend`)** — `POST`, `PUT` (partial updates), `DELETE`, CORS, and frontend integration.
