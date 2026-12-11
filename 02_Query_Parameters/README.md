@@ -80,4 +80,40 @@ uv run uvicorn main:app --reload --app-dir 02_Query_Parameters
   - Keep static paths like `/students/sorted` *above* dynamic paths like `/students/{student_id}`.
 
 ### 4. Implementing Pagination (`offset`, `limit` & Calculation)
+- **Why paginate:** Splits large datasets into smaller pages instead of returning every record at once, keeping responses fast and predictable.
+- **Core parameters (page-based):**
+  - `page` — 1-indexed page number to fetch (`ge=1`, default `1`).
+  - `limit` — maximum number of records per page (`ge=1`, capped with `le=100`).
+- **Offset & page calculations:**
+  - `offset = (page - 1) * limit` — number of records to skip before the current page (e.g., `page=2, limit=10` → `offset=10`, items `10..19`).
+  - `students[offset : offset + limit]` — slices out the records for the requested page.
+  - `total_pages = math.ceil(total / limit)` — total available pages (`0` when `total == 0`).
+- Return pagination metadata alongside the sliced data so clients know their current page and how many pages remain:
+  ```python
+  import math
+  from fastapi import Query
 
+
+  @app.get("/students/paginated")
+  def paginate_students(
+      page: int = Query(1, ge=1, description="Page number (starts at 1)"),
+      limit: int = Query(10, ge=1, le=100, description="Records per page"),
+  ):
+      students = load_data()
+      total = len(students)
+      total_pages = math.ceil(total / limit)
+      offset = (page - 1) * limit
+      paginated = students[offset : offset + limit]
+      return {
+          "page": page,
+          "limit": limit,
+          "total": total,
+          "total_pages": total_pages,
+          "data": paginated,
+      }
+  ```
+- **Combining Filter + Sort + Paginate:** Always run in order **Filter → Sort → Paginate**, and compute `total` and `total_pages` *after* filtering and *before* slicing.
+- **Gotchas:**
+  - Enforce `ge=1` on `page` (avoiding negative offsets like `page=0` → `offset = -limit`) and `ge=1, le=100` on `limit` via `Query()` so invalid inputs return `422` and clients cannot dump the entire dataset at once.
+  - When `page > total_pages` (`offset >= total`), Python slicing safely returns `[]` with `200 OK` (no `IndexError`).
+  - Keep static paths like `/students/paginated` *above* dynamic paths like `/students/{student_id}`.
